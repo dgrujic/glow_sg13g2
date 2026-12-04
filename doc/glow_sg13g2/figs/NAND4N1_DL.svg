@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg 
+  version="1.1"
+  xmlns="http://www.w3.org/2000/svg"
+  height="100%" width="100%"
+  viewBox="-240.0 -250.0 3360.0 4960.0">
+
+
+  <defs>
+    <!-- Define the repeating diagonal pattern -->
+    <pattern id="nwell-stipple" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="00" y1="0" x2="0" y2="20" stroke="#268c6b" stroke-width="10" />
+    </pattern>
+
+    <pattern id="m1-stipple" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+      <line x1="00" y1="0" x2="0" y2="40" stroke="#39bfff" stroke-width="20" />
+    </pattern>
+  </defs>    
+
+  <rect x="-240.0" y="-250.0" width="3360.0" height="4960.0" fill="#000000" />
+   <g transform="scale(1, -1) translate(0, -4460.0)">
+<polygon 
+    points=" -240.0,1880.0000000000002 -240.0,4710.0 3120.0,4710.0 3120.0,1880.0000000000002  "
+fill="url(#nwell-stipple)"
+stroke="#268c6b"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 0.0,-150.0 0.0,150.0 885.0,150.0 885.0,820.0000000000001 965.0,820.0000000000001 965.0,1100.0 675.0,1100.0 675.0,950.0000000000001 375.0,950.0000000000001 375.0,1250.0 2765.0,1250.0 2765.0,890.0 1115.0,890.0 1115.0,610.0 1185.0,610.0 1185.0,150.0 2880.0,150.0 2880.0,-150.0  "
+fill="#00ff00"
+stroke="#00ff00"
+stroke-width="10.0"
+opacity="0.5" />
+<polygon 
+    points=" 345.00000000000006,2420.0 345.00000000000006,2720.0 645.0,2720.0 645.0,2650.0 935.0,2650.0 935.0,2960.0 635.0,2960.0 635.0,4170.0 935.0,4170.0 935.0,3790.0 1785.0000000000002,3790.0 1785.0000000000002,3490.0 1085.0,3490.0 1085.0,2720.0 2005.0,2720.0 2005.0,4170.0 0.0,4170.0 0.0,4470.0 2880.0,4470.0 2880.0,4170.0 2305.0,4170.0 2305.0,3000.0 2155.0000000000005,3000.0 2155.0000000000005,2720.0 2705.0,2720.0 2705.0,2420.0  "
+fill="#00ff00"
+stroke="#00ff00"
+stroke-width="10.0"
+opacity="0.5" />
+<polygon 
+    points=" -30.0,-180.0 -30.0,180.0 2910.0,180.0 2910.0,-180.0  "
+fill="#ccb899"
+stroke="#ccb899"
+stroke-width="10.0"
+opacity="0.3" />
+<polygon 
+    points=" -110.0,1880.0000000000002 -110.0,4090.0 2990.0,4090.0 2990.0,1880.0000000000002  "
+fill="#ccb899"
+stroke="#ccb899"
+stroke-width="10.0"
+opacity="0.3" />
+<polygon 
+    points=" 2295.0,490.0 2295.0,1450.0 2425.0000000000005,1450.0 2425.0000000000005,790.0 2595.0,790.0 2595.0,490.0  "
+fill="#bf4026"
+stroke="#bf4026"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 755.0,900.0 755.0,1685.0 370.0,1685.0 370.0,1985.0 725.0,1985.0 725.0,2850.0 855.0,2850.0 855.0,1985.0 885.0,1985.0 885.0,900.0  "
+fill="#bf4026"
+stroke="#bf4026"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 1195.0,690.0000000000001 1195.0,1920.0 1165.0,1920.0 1165.0,2920.0 1295.0,2920.0 1295.0,2220.0 1480.0,2220.0 1480.0,1920.0 1325.0,1920.0 1325.0,690.0000000000001  "
+fill="#bf4026"
+stroke="#bf4026"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 1505.0000000000002,690.0000000000001 1505.0000000000002,1720.0 1675.0,1720.0 1675.0,2920.0 1805.0,2920.0 1805.0,1420.0 1635.0,1420.0 1635.0,690.0000000000001  "
+fill="#bf4026"
+stroke="#bf4026"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 1985.0,690.0000000000001 1985.0,1950.0 2235.0,1950.0 2235.0,2920.0 2365.0,2920.0 2365.0,1650.0000000000002 2115.0,1650.0000000000002 2115.0,690.0000000000001  "
+fill="#bf4026"
+stroke="#bf4026"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 1190.0,3100.0 1190.0,3400.0 1315.0,3400.0 1315.0,3990.0 1445.0,3990.0 1445.0,3400.0 1490.0,3400.0 1490.0,3100.0  "
+fill="#bf4026"
+stroke="#bf4026"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 0.0,-250.0 0.0,250.0 2880.0,250.0 2880.0,-250.0  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 1525.0000000000002,1055.0 1525.0000000000002,1700.0 1785.0000000000002,1700.0 1785.0000000000002,1055.0  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 2005.0,1535.0000000000002 2005.0,1930.0 2265.0,1930.0 2265.0,1535.0000000000002  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 135.0,1535.0000000000002 135.0,1965.0 650.0,1965.0 650.0,1535.0000000000002  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 1200.0,1940.0 1200.0,2200.0 1575.0,2200.0 1575.0,2305.0 1785.0000000000002,2305.0 1785.0000000000002,1940.0  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 2315.0,510.0 2315.0,610.0 850.0,610.0 850.0,970.0 395.0,970.0 395.0,1230.0 850.0,1230.0 850.0,2440.0 365.0,2440.0 365.0,2700.0 850.0,2700.0 850.0,3330.0 1210.0,3330.0 1210.0,3380.0 1470.0,3380.0 1470.0,3120.0 1010.0,3120.0 1010.0,770.0 2575.0,770.0 2575.0,510.0  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 2475.0,970.0 2475.0,1230.0 2535.0,1230.0 2535.0,2440.0 2425.0000000000005,2440.0 2425.0000000000005,2490.0 1355.0,2490.0 1355.0,2700.0 1670.0,2700.0 1670.0,3560.0 1505.0000000000002,3560.0 1505.0000000000002,3770.0 1830.0,3770.0 1830.0,2700.0 2745.0,2700.0 2745.0,970.0  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 655.0,3770.0 655.0,4070.0000000000005 0.0,4070.0000000000005 0.0,4570.0 2880.0,4570.0 2880.0,4070.0000000000005 2285.0,4070.0000000000005 2285.0,3770.0 2025.0,3770.0 2025.0,4070.0000000000005 915.0,4070.0000000000005 915.0,3770.0  "
+fill="url(#m1-stipple)"
+stroke="#39bfff"
+stroke-width="10.0"
+opacity="1.0" />
+<polygon 
+    points=" 160.0,-80.0 160.0,80.0 320.0,80.0 320.0,-80.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="160.0" y1="-80.0" x2="320.0" y2="80.0" stroke="#000000" stroke-width="10.0" />
+<line x1="160.0" y1="80.0" x2="320.0" y2="-80.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 640.0,-80.0 640.0,80.0 800.0,80.0 800.0,-80.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="640.0" y1="-80.0" x2="800.0" y2="80.0" stroke="#000000" stroke-width="10.0" />
+<line x1="640.0" y1="80.0" x2="800.0" y2="-80.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1120.0,-80.0 1120.0,80.0 1280.0,80.0 1280.0,-80.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1120.0" y1="-80.0" x2="1280.0" y2="80.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1120.0" y1="80.0" x2="1280.0" y2="-80.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1600.0,-80.0 1600.0,80.0 1760.0,80.0 1760.0,-80.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1600.0" y1="-80.0" x2="1760.0" y2="80.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1600.0" y1="80.0" x2="1760.0" y2="-80.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2080.0,-80.0 2080.0,80.0 2240.0,80.0 2240.0,-80.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2080.0" y1="-80.0" x2="2240.0" y2="80.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2080.0" y1="80.0" x2="2240.0" y2="-80.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2560.0,-80.0 2560.0,80.0 2720.0,80.0 2720.0,-80.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2560.0" y1="-80.0" x2="2720.0" y2="80.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2560.0" y1="80.0" x2="2720.0" y2="-80.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2365.0,560.0 2365.0,720.0 2525.0,720.0 2525.0,560.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2365.0" y1="560.0" x2="2525.0" y2="720.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2365.0" y1="720.0" x2="2525.0" y2="560.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 445.0,1020.0 445.0,1180.0 605.0,1180.0 605.0,1020.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="445.0" y1="1020.0" x2="605.0" y2="1180.0" stroke="#000000" stroke-width="10.0" />
+<line x1="445.0" y1="1180.0" x2="605.0" y2="1020.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2535.0,1020.0 2535.0,1180.0 2695.0,1180.0 2695.0,1020.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2535.0" y1="1020.0" x2="2695.0" y2="1180.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2535.0" y1="1180.0" x2="2695.0" y2="1020.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1575.0,1490.0 1575.0,1650.0000000000002 1735.0,1650.0000000000002 1735.0,1490.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1575.0" y1="1490.0" x2="1735.0" y2="1650.0000000000002" stroke="#000000" stroke-width="10.0" />
+<line x1="1575.0" y1="1650.0000000000002" x2="1735.0" y2="1490.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2055.0,1720.0 2055.0,1880.0000000000002 2215.0,1880.0000000000002 2215.0,1720.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2055.0" y1="1720.0" x2="2215.0" y2="1880.0000000000002" stroke="#000000" stroke-width="10.0" />
+<line x1="2055.0" y1="1880.0000000000002" x2="2215.0" y2="1720.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 440.0,1755.0000000000002 440.0,1915.0 600.0,1915.0 600.0,1755.0000000000002  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="440.0" y1="1755.0000000000002" x2="600.0" y2="1915.0" stroke="#000000" stroke-width="10.0" />
+<line x1="440.0" y1="1915.0" x2="600.0" y2="1755.0000000000002" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1250.0,1990.0 1250.0,2150.0 1410.0,2150.0 1410.0,1990.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1250.0" y1="1990.0" x2="1410.0" y2="2150.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1250.0" y1="2150.0" x2="1410.0" y2="1990.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 415.00000000000006,2490.0 415.00000000000006,2650.0 575.0000000000001,2650.0 575.0000000000001,2490.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="415.00000000000006" y1="2490.0" x2="575.0000000000001" y2="2650.0" stroke="#000000" stroke-width="10.0" />
+<line x1="415.00000000000006" y1="2650.0" x2="575.0000000000001" y2="2490.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1405.0,2490.0 1405.0,2650.0 1565.0,2650.0 1565.0,2490.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1405.0" y1="2490.0" x2="1565.0" y2="2650.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1405.0" y1="2650.0" x2="1565.0" y2="2490.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2475.0,2490.0 2475.0,2650.0 2635.0000000000005,2650.0 2635.0000000000005,2490.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2475.0" y1="2490.0" x2="2635.0000000000005" y2="2650.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2475.0" y1="2650.0" x2="2635.0000000000005" y2="2490.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1260.0,3170.0 1260.0,3330.0 1420.0,3330.0 1420.0,3170.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1260.0" y1="3170.0" x2="1420.0" y2="3330.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1260.0" y1="3330.0" x2="1420.0" y2="3170.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1555.0,3560.0 1555.0,3720.0 1715.0,3720.0 1715.0,3560.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1555.0" y1="3560.0" x2="1715.0" y2="3720.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1555.0" y1="3720.0" x2="1715.0" y2="3560.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 705.0,3820.0000000000005 705.0,3980.0 865.0,3980.0 865.0,3820.0000000000005  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="705.0" y1="3820.0000000000005" x2="865.0" y2="3980.0" stroke="#000000" stroke-width="10.0" />
+<line x1="705.0" y1="3980.0" x2="865.0" y2="3820.0000000000005" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2075.0,3820.0000000000005 2075.0,3980.0 2235.0,3980.0 2235.0,3820.0000000000005  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2075.0" y1="3820.0000000000005" x2="2235.0" y2="3980.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2075.0" y1="3980.0" x2="2235.0" y2="3820.0000000000005" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 160.0,4240.0 160.0,4400.0 320.0,4400.0 320.0,4240.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="160.0" y1="4240.0" x2="320.0" y2="4400.0" stroke="#000000" stroke-width="10.0" />
+<line x1="160.0" y1="4400.0" x2="320.0" y2="4240.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 640.0,4240.0 640.0,4400.0 800.0,4400.0 800.0,4240.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="640.0" y1="4240.0" x2="800.0" y2="4400.0" stroke="#000000" stroke-width="10.0" />
+<line x1="640.0" y1="4400.0" x2="800.0" y2="4240.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1120.0,4240.0 1120.0,4400.0 1280.0,4400.0 1280.0,4240.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1120.0" y1="4240.0" x2="1280.0" y2="4400.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1120.0" y1="4400.0" x2="1280.0" y2="4240.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 1600.0,4240.0 1600.0,4400.0 1760.0,4400.0 1760.0,4240.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="1600.0" y1="4240.0" x2="1760.0" y2="4400.0" stroke="#000000" stroke-width="10.0" />
+<line x1="1600.0" y1="4400.0" x2="1760.0" y2="4240.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2080.0,4240.0 2080.0,4400.0 2240.0,4400.0 2240.0,4240.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2080.0" y1="4240.0" x2="2240.0" y2="4400.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2080.0" y1="4400.0" x2="2240.0" y2="4240.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 2560.0,4240.0 2560.0,4400.0 2720.0,4400.0 2720.0,4240.0  "
+fill="#ffffff"
+stroke="#000000"
+stroke-width="10.0"
+opacity="1.0" />
+<line x1="2560.0" y1="4240.0" x2="2720.0" y2="4400.0" stroke="#000000" stroke-width="10.0" />
+<line x1="2560.0" y1="4400.0" x2="2720.0" y2="4240.0" stroke="#000000" stroke-width="10.0" />
+<polygon 
+    points=" 0.0,0.0 0.0,4320.0 2880.0,4320.0 2880.0,0.0  "
+fill="none"
+stroke="#9900e6"
+stroke-width="10.0"
+opacity="0.5" />
+</g>
+  <text x="2160.0" y="2780.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+B
+</text>
+  <text x="1435.0" y="4460.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+VSS
+</text>
+  <text x="1455.0" y="140.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+VDD
+</text>
+  <text x="240.0" y="2780.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+AN
+</text>
+  <text x="1680.0" y="2300.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+D
+</text>
+  <text x="2640.0" y="2300.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+Y
+</text>
+  <text x="1680.0" y="3260.0" font-size="160.0px" fill="#FFEE00" text-anchor="middle" dominant-baseline="middle" stroke="#060F13" stroke-width="3" font-family="Arial">
+C
+</text>
+</svg>
