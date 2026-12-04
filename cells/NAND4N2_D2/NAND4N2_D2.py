@@ -47,14 +47,25 @@ def generate(genFlat = True, anonimize = True):
     NAND4N2_D2 = Symsubcircuit(cellInfo['name'], cellInfo['pinList'])
     nand_name = "NAND4_D2"
     Symsubcircuit.importCell(nand_name)
-    nand4_cell = Symsubcircuit.getSubckts()[nand_name]
-    nand4_cell_pins = nand4_cell.getTerminals()
-    nand4_inst = nand4_cell('nand4', nand4_cell_pins)
+
+    wp = 1200e-9
+    wn = 700e-9
+    ngn = 1
+    ngp = 1
+
+    pdn1 = nand2_pdn_float_par('pdn1', ['C', 'D', 'NX', 'VSS', 'VSS'], {'WN' : wn, 'WP' : wp, 'NGN' : ngn, 'NGP' : ngp })
+    pdn2 = nand2_pdn_float_par('pdn2', ['C', 'D', 'NX', 'VSS', 'VSS'], {'WN' : wn, 'WP' : wp, 'NGN' : ngn, 'NGP' : ngp })
+    pdn3 = nand2_pdn_float_par('pdn3', ['A', 'B', 'Y', 'NX', 'VSS'], {'WN' : wn, 'WP' : wp, 'NGN' : ngn, 'NGP' : ngp })
+    pdn4 = nand2_pdn_float_par('pdn4', ['A', 'B', 'Y', 'NX', 'VSS'], {'WN' : wn, 'WP' : wp, 'NGN' : ngn, 'NGP' : ngp })
+
+    pun1 = nand2_pun_par('pun1', ['A', 'B', 'Y', 'VDD', 'VSS'], {'WN' : wn, 'WP' : wp, 'NGN' : ngn, 'NGP' : ngp })
+    pun2 = nand2_pun_par('pun2', ['C', 'D', 'Y', 'VDD', 'VSS'], {'WN' : wn, 'WP' : wp, 'NGN' : ngn, 'NGP' : ngp })
+
     inv_wn = 400e-9
     inv_wp = 600e-9
     invA_inst = inv_par('inv1', ['AN', 'A', 'VDD', 'VSS'], {'WN' : inv_wn, 'WP' : inv_wp})
     invB_inst = inv_par('inv2', ['BN', 'B', 'VDD', 'VSS'], {'WN' : inv_wn, 'WP' : inv_wp})
-    NAND4N2_D2.addElement([nand4_inst, invA_inst, invB_inst])
+    NAND4N2_D2.addElement([pdn1, pdn2, pdn3, pdn4, pun1, pun2, invA_inst, invB_inst])
 
     # Flatten the circuit
     if genFlat:
