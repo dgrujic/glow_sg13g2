@@ -31,7 +31,11 @@
 from glow_utils.symsubcircuit import Symsubcircuit
 from glow_utils.symmosfet import SymNMOS
 
-nor2_pdn_par = Symsubcircuit("nor2_pdn_par", ['A', 'B', 'Y', 'VDD', 'VSS'], {'WN' : 300e-9, 'L' : 130e-9, 'NGN' : 1})
-n0 = SymNMOS("N0", ['Y', 'B', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n1 = SymNMOS("N1", ['Y', 'A', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-nor2_pdn_par.addElement([n0, n1])
+def gen_nor2_pdn_par():
+    global nor2_pdn_par
+    nor2_pdn_par = Symsubcircuit("nor2_pdn_par", ['A', 'B', 'Y', 'VDD', 'VSS'], {'WN' : 300e-9, 'L' : 130e-9, 'NGN' : 1})
+    n0 = SymNMOS("N0", ['Y', 'B', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n1 = SymNMOS("N1", ['Y', 'A', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    nor2_pdn_par.addElement([n0, n1])
+
+gen_nor2_pdn_par()

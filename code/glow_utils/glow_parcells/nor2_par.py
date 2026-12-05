@@ -34,11 +34,15 @@ from glow_utils.symsubcircuit import Symsubcircuit
 from glow_utils.symmosfet import SymNMOS, SymPMOS
 from glow_utils.symtech import SymTech
 
-wn = SymTech.technology['invx1WN']
-wp = SymTech.technology['invx1WP']
-nor2_par = Symsubcircuit("nor2_par", ['A', 'B', 'Y', 'VDD', 'VSS'], {'WN' : wn, 'WP' : wp, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
-n0 = SymNMOS("N0", ['Y', 'A', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n1 = SymNMOS("N1", ['Y', 'B', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-p0 = SymPMOS("P0", ['n0', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p1 = SymPMOS("P1", ['Y', 'B', 'n0', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-nor2_par.addElement([n0, n1, p0, p1])
+def gen_nor2_par():
+    global nor2_par
+    wn = SymTech.technology['invx1WN']
+    wp = SymTech.technology['invx1WP']
+    nor2_par = Symsubcircuit("nor2_par", ['A', 'B', 'Y', 'VDD', 'VSS'], {'WN' : wn, 'WP' : wp, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
+    n0 = SymNMOS("N0", ['Y', 'A', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n1 = SymNMOS("N1", ['Y', 'B', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    p0 = SymPMOS("P0", ['n0', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p1 = SymPMOS("P1", ['Y', 'B', 'n0', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    nor2_par.addElement([n0, n1, p0, p1])
+
+gen_nor2_par()

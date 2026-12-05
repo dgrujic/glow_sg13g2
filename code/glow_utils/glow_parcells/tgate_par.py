@@ -34,7 +34,11 @@
 from glow_utils.symsubcircuit import Symsubcircuit
 from glow_utils.symmosfet import SymNMOS, SymPMOS
 
-tgate_par = Symsubcircuit("tgate_par", ['A', 'B', 'EN', 'ENB', 'VDD', 'VSS'], {'WN' : 300e-9, 'WP' : 450e-9, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
-n = SymNMOS("N0", ['A', 'EN', 'B', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-p = SymPMOS("P0", ['A', 'ENB', 'B', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-tgate_par.addElement([n, p])
+def gen_tgate_par():
+    global tgate_par
+    tgate_par = Symsubcircuit("tgate_par", ['A', 'B', 'EN', 'ENB', 'VDD', 'VSS'], {'WN' : 300e-9, 'WP' : 450e-9, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
+    n = SymNMOS("N0", ['A', 'EN', 'B', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    p = SymPMOS("P0", ['A', 'ENB', 'B', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    tgate_par.addElement([n, p])
+
+gen_tgate_par()

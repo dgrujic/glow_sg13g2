@@ -34,11 +34,15 @@
 from glow_utils.symsubcircuit import Symsubcircuit
 from glow_utils.symmosfet import SymNMOS, SymPMOS
 
-nand3_par = Symsubcircuit("nand3_par", ['A', 'B', 'C', 'Y', 'VDD', 'VSS'], {'WN' : 1030e-9, 'WP' : 980e-9, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
-n0 = SymNMOS("N0", ['n0', 'C', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n1 = SymNMOS("N1", ['n1', 'B', 'n0', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n2 = SymNMOS("N2", ['Y', 'A', 'n1', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-p0 = SymPMOS("P0", ['Y', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p1 = SymPMOS("P1", ['Y', 'B', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p2 = SymPMOS("P2", ['Y', 'C', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-nand3_par.addElement([n0, n1, n2,  p0, p1, p2])
+def gen_nand3_par():
+    global nand3_par
+    nand3_par = Symsubcircuit("nand3_par", ['A', 'B', 'C', 'Y', 'VDD', 'VSS'], {'WN' : 1030e-9, 'WP' : 980e-9, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
+    n0 = SymNMOS("N0", ['n0', 'C', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n1 = SymNMOS("N1", ['n1', 'B', 'n0', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n2 = SymNMOS("N2", ['Y', 'A', 'n1', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    p0 = SymPMOS("P0", ['Y', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p1 = SymPMOS("P1", ['Y', 'B', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p2 = SymPMOS("P2", ['Y', 'C', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    nand3_par.addElement([n0, n1, n2,  p0, p1, p2])
+
+gen_nand3_par()

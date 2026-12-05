@@ -35,13 +35,17 @@ from glow_utils.symsubcircuit import Symsubcircuit
 from glow_utils.symmosfet import SymNMOS, SymPMOS
 from glow_utils.symtech import SymTech
 
-wn = SymTech.technology['nor3x1WN']
-wp = SymTech.technology['nor3x1WP']
-nor3_par = Symsubcircuit("nor3_par", ['A', 'B', 'C', 'Y', 'VDD', 'VSS'], {'WN' : wn, 'WP' : wp, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
-n0 = SymNMOS("N0", ['Y', 'A', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n1 = SymNMOS("N1", ['Y', 'B', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n2 = SymNMOS("N2", ['Y', 'C', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-p0 = SymPMOS("P0", ['n0', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p1 = SymPMOS("P1", ['n1', 'B', 'n0', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p2 = SymPMOS("P2", ['Y', 'C', 'n1', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-nor3_par.addElement([n0, n1, n2, p0, p1, p2])
+def gen_nor3_par():
+    global nor3_par
+    wn = SymTech.technology['nor3x1WN']
+    wp = SymTech.technology['nor3x1WP']
+    nor3_par = Symsubcircuit("nor3_par", ['A', 'B', 'C', 'Y', 'VDD', 'VSS'], {'WN' : wn, 'WP' : wp, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
+    n0 = SymNMOS("N0", ['Y', 'A', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n1 = SymNMOS("N1", ['Y', 'B', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n2 = SymNMOS("N2", ['Y', 'C', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    p0 = SymPMOS("P0", ['n0', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p1 = SymPMOS("P1", ['n1', 'B', 'n0', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p2 = SymPMOS("P2", ['Y', 'C', 'n1', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    nor3_par.addElement([n0, n1, n2, p0, p1, p2])
+
+gen_nor3_par()

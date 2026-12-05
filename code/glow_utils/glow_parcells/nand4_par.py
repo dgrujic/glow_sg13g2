@@ -35,13 +35,17 @@
 from glow_utils.symsubcircuit import Symsubcircuit
 from glow_utils.symmosfet import SymNMOS, SymPMOS
 
-nand4_par = Symsubcircuit("nand4_par", ['A', 'B', 'C', 'D', 'Y', 'VDD', 'VSS'], {'WN' : 800e-9, 'WP' : 700e-9, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
-n0 = SymNMOS("N0", ['n0', 'D', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n1 = SymNMOS("N1", ['n1', 'C', 'n0', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n2 = SymNMOS("N2", ['n2', 'B', 'n1', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-n3 = SymNMOS("N3", ['Y', 'A', 'n2', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
-p0 = SymPMOS("P0", ['Y', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p1 = SymPMOS("P1", ['Y', 'B', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p2 = SymPMOS("P2", ['Y', 'C', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-p3 = SymPMOS("P3", ['Y', 'D', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
-nand4_par.addElement([n0, n1, n2, n3,  p0, p1, p2, p3])
+def gen_nand4_par():
+    global nand4_par
+    nand4_par = Symsubcircuit("nand4_par", ['A', 'B', 'C', 'D', 'Y', 'VDD', 'VSS'], {'WN' : 800e-9, 'WP' : 700e-9, 'L' : 130e-9, 'NGN' : 1, 'NGP' : 1})
+    n0 = SymNMOS("N0", ['n0', 'D', 'VSS', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n1 = SymNMOS("N1", ['n1', 'C', 'n0', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n2 = SymNMOS("N2", ['n2', 'B', 'n1', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    n3 = SymNMOS("N3", ['Y', 'A', 'n2', 'VSS'], {'w' : 'ppar("WN")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGN")'})
+    p0 = SymPMOS("P0", ['Y', 'A', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p1 = SymPMOS("P1", ['Y', 'B', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p2 = SymPMOS("P2", ['Y', 'C', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    p3 = SymPMOS("P3", ['Y', 'D', 'VDD', 'VDD'], {'w' : 'ppar("WP")', 'l' : 'ppar("L")', 'ng' : 'ppar("NGP")'})
+    nand4_par.addElement([n0, n1, n2, n3,  p0, p1, p2, p3])
+
+gen_nand4_par()
