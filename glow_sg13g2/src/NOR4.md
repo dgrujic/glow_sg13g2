@@ -53,10 +53,10 @@ Y = ~(A | B | C | D)
 
 | Cell name <br> | Width <br> [unit sites] | Area <br> [\\(\mu m^2\\)] |
 | :-        | :-:   | :-:   |
-| [NOR4_DL](#nor4_dl) | TBD | TBD |
-| [NOR4_D1](#nor4_d1) | TBD | TBD |
-| [NOR4_D2](#nor4_d2) | TBD | TBD |
-| [NOR4_D4](#nor4_d4) | TBD | TBD |
+| [NOR4_DL](#nor4_dl) | 6 | 12.4416 |
+| [NOR4_D1](#nor4_d1) | 6 | 12.4416 |
+| [NOR4_D2](#nor4_d2) | 9 | 18.6624 |
+| [NOR4_D4](#nor4_d4) | 14 | 29.0304 |
 
 
 
@@ -101,7 +101,7 @@ MP3 Y A n2 VDD sg13_lv_pmos w=8.4e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/NOR4_DL.svg" height=500/>
 </div>
 
 ### NOR4_D1
@@ -145,7 +145,7 @@ MP3 Y A n2 VDD sg13_lv_pmos w=1.4e-06 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/NOR4_D1.svg" height=500/>
 </div>
 
 ### NOR4_D2
@@ -153,21 +153,30 @@ MP3 Y A n2 VDD sg13_lv_pmos w=1.4e-06 l=1.3e-07 ng=1
 #### Hierarchical SPICE netlist
 ```spice
 .subckt NOR4_D2 A B C D Y VDD VSS
-Xnor4 A B C D Y VDD VSS nor4_par WP=2.2e-06 NGP=2 WN=8e-07 NGN=1 
+Xnor_pdn1 A B Y VSS VSS nor2_pdn_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pdn2 C D Y VSS VSS nor2_pdn_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun1 D C NX VDD VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun2 D C NX VDD VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun3 B A Y NX VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun4 B A Y NX VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
 .ends
 ```
 
 #### Flat SPICE netlist
 ```spice
 .subckt NOR4_D2 A B C D Y VDD VSS
-XMN0 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMN1 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMN2 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMN3 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMP0 n0 D VDD VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
-XMP1 n1 C n0 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
-XMP2 n2 B n1 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
-XMP3 Y A n2 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
+XMN0 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMN1 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMN2 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMN3 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMP0 n0 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP1 n1 C n0 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP2 n2 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP3 n1 C n2 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP4 n3 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP5 Y A n3 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP6 n4 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP7 Y A n4 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
 .ends
 ```
 
@@ -175,21 +184,25 @@ XMP3 Y A n2 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02
 ```cdl
 .SUBCKT NOR4_D2 A B C D Y VDD VSS
 *.PININFO A:I B:I C:I D:I Y:O VDD:B VSS:B 
-MN0 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MN1 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MN2 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MN3 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MP0 n0 D VDD VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
-MP1 n1 C n0 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
-MP2 n2 B n1 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
-MP3 Y A n2 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
+MN0 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MN1 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MN2 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MN3 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MP0 n0 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP1 n1 C n0 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP2 n2 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP3 n1 C n2 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP4 n3 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP5 Y A n3 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP6 n4 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP7 Y A n4 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
 .ENDS
 ```
 
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/NOR4_D2.svg" height=500/>
 </div>
 
 ### NOR4_D4
@@ -233,7 +246,7 @@ MP3 Y A n2 VDD sg13_lv_pmos w=4.41e-06 l=1.3e-07 ng=3
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/NOR4_D4.svg" height=500/>
 </div>
 
 ## Pin capacitance
