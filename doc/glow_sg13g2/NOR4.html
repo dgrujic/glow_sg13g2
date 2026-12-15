@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9b4be25d.js";
+            window.path_to_searchindex_js = "searchindex-b8a1fe49.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-63fa3e7c.js"></script>
@@ -235,10 +235,10 @@ Y = ~(A | B | C | D)
 <tr><th style="text-align: left">Cell name <br></th><th style="text-align: center">Width <br> [unit sites]</th><th style="text-align: center">Area <br> [\(\mu m^2\)]</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><a href="#nor4_dl">NOR4_DL</a></td><td style="text-align: center">TBD</td><td style="text-align: center">TBD</td></tr>
-<tr><td style="text-align: left"><a href="#nor4_d1">NOR4_D1</a></td><td style="text-align: center">TBD</td><td style="text-align: center">TBD</td></tr>
-<tr><td style="text-align: left"><a href="#nor4_d2">NOR4_D2</a></td><td style="text-align: center">TBD</td><td style="text-align: center">TBD</td></tr>
-<tr><td style="text-align: left"><a href="#nor4_d4">NOR4_D4</a></td><td style="text-align: center">TBD</td><td style="text-align: center">TBD</td></tr>
+<tr><td style="text-align: left"><a href="#nor4_dl">NOR4_DL</a></td><td style="text-align: center">6</td><td style="text-align: center">12.4416</td></tr>
+<tr><td style="text-align: left"><a href="#nor4_d1">NOR4_D1</a></td><td style="text-align: center">6</td><td style="text-align: center">12.4416</td></tr>
+<tr><td style="text-align: left"><a href="#nor4_d2">NOR4_D2</a></td><td style="text-align: center">9</td><td style="text-align: center">18.6624</td></tr>
+<tr><td style="text-align: left"><a href="#nor4_d4">NOR4_D4</a></td><td style="text-align: center">14</td><td style="text-align: center">29.0304</td></tr>
 </tbody>
 </table>
 </div>
@@ -275,7 +275,7 @@ MP3 Y A n2 VDD sg13_lv_pmos w=8.4e-07 l=1.3e-07 ng=1
 </code></pre>
 <h4 id="layout"><a class="header" href="#layout">Layout</a></h4>
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height="500/">
+<img src="figs/NOR4_DL.svg" height="500/">
 </div>
 
 <h3 id="nor4_d1"><a class="header" href="#nor4_d1">NOR4_D1</a></h3>
@@ -311,43 +311,56 @@ MP3 Y A n2 VDD sg13_lv_pmos w=1.4e-06 l=1.3e-07 ng=1
 </code></pre>
 <h4 id="layout-1"><a class="header" href="#layout-1">Layout</a></h4>
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height="500/">
+<img src="figs/NOR4_D1.svg" height="500/">
 </div>
 
 <h3 id="nor4_d2"><a class="header" href="#nor4_d2">NOR4_D2</a></h3>
 <h4 id="hierarchical-spice-netlist-2"><a class="header" href="#hierarchical-spice-netlist-2">Hierarchical SPICE netlist</a></h4>
 <pre><code class="language-spice">.subckt NOR4_D2 A B C D Y VDD VSS
-Xnor4 A B C D Y VDD VSS nor4_par WP=2.2e-06 NGP=2 WN=8e-07 NGN=1 
+Xnor_pdn1 A B Y VSS VSS nor2_pdn_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pdn2 C D Y VSS VSS nor2_pdn_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun1 D C NX VDD VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun2 D C NX VDD VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun3 B A Y NX VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
+Xnor_pun4 B A Y NX VDD nor2_pun_float_par WP=1.1e-06 NGP=1 WN=8e-07 NGN=1 
 .ends
 </code></pre>
 <h4 id="flat-spice-netlist-2"><a class="header" href="#flat-spice-netlist-2">Flat SPICE netlist</a></h4>
 <pre><code class="language-spice">.subckt NOR4_D2 A B C D Y VDD VSS
-XMN0 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMN1 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMN2 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMN3 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
-XMP0 n0 D VDD VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
-XMP1 n1 C n0 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
-XMP2 n2 B n1 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
-XMP3 Y A n2 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ad=6.82e-13 as=6.82e-13 pd=5.02e-06 ps=5.02e-06 ng=2 
+XMN0 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMN1 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMN2 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMN3 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ad=2.48e-13 as=2.48e-13 pd=2.22e-06 ps=2.22e-06 ng=1 
+XMP0 n0 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP1 n1 C n0 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP2 n2 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP3 n1 C n2 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP4 n3 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP5 Y A n3 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP6 n4 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
+XMP7 Y A n4 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ad=3.41e-13 as=3.41e-13 pd=2.82e-06 ps=2.82e-06 ng=1 
 .ends
 </code></pre>
 <h4 id="cdl-netlist-2"><a class="header" href="#cdl-netlist-2">CDL netlist</a></h4>
 <pre><code class="language-cdl">.SUBCKT NOR4_D2 A B C D Y VDD VSS
 *.PININFO A:I B:I C:I D:I Y:O VDD:B VSS:B 
-MN0 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MN1 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MN2 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MN3 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
-MP0 n0 D VDD VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
-MP1 n1 C n0 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
-MP2 n2 B n1 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
-MP3 Y A n2 VDD sg13_lv_pmos w=2.2e-06 l=1.3e-07 ng=2 
+MN0 Y B VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MN1 Y A VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MN2 Y D VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MN3 Y C VSS VSS sg13_lv_nmos w=8e-07 l=1.3e-07 ng=1 
+MP0 n0 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP1 n1 C n0 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP2 n2 D VDD VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP3 n1 C n2 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP4 n3 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP5 Y A n3 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP6 n4 B n1 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
+MP7 Y A n4 VDD sg13_lv_pmos w=1.1e-06 l=1.3e-07 ng=1 
 .ENDS
 </code></pre>
 <h4 id="layout-2"><a class="header" href="#layout-2">Layout</a></h4>
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height="500/">
+<img src="figs/NOR4_D2.svg" height="500/">
 </div>
 
 <h3 id="nor4_d4"><a class="header" href="#nor4_d4">NOR4_D4</a></h3>
@@ -383,7 +396,7 @@ MP3 Y A n2 VDD sg13_lv_pmos w=4.41e-06 l=1.3e-07 ng=3
 </code></pre>
 <h4 id="layout-3"><a class="header" href="#layout-3">Layout</a></h4>
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height="500/">
+<img src="figs/NOR4_D4.svg" height="500/">
 </div>
 
 <h2 id="pin-capacitance"><a class="header" href="#pin-capacitance">Pin capacitance</a></h2>
