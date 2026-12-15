@@ -47,15 +47,21 @@ def generate(genFlat = True, anonimize = True):
     NOR4N2_D2 = Symsubcircuit(cellInfo['name'], cellInfo['pinList'])
     nor4_pins = nor4_par.getTerminals()
     wn = SymTech.technology['nor4x2WN']
-    wp = SymTech.technology['nor4x2WP']
-    ngp = 2
+    wp = SymTech.technology['nor4x2WP'] / 2
+    ngp = 1
     ngn = 1
-    nor4 = nor4_par('nor4', nor4_pins, {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+    nor4_pdn1 = nor2_pdn_par('nor_pdn1', ['A', 'B', 'Y', 'VSS', 'VSS'], {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+    nor4_pdn2 = nor2_pdn_par('nor_pdn2', ['C', 'D', 'Y', 'VSS', 'VSS'], {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+    nor4_pun1 = nor2_pun_float_par('nor_pun1', ['D', 'C', 'NX1', 'VDD', 'VDD'], {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+    nor4_pun2 = nor2_pun_float_par('nor_pun2', ['D', 'C', 'NX2', 'VDD', 'VDD'], {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+    nor4_pun3 = nor2_pun_float_par('nor_pun3', ['B', 'A', 'Y', 'NX1', 'VDD'], {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+    nor4_pun4 = nor2_pun_float_par('nor_pun4', ['B', 'A', 'Y', 'NX2', 'VDD'], {'WP' : wp, 'NGP' : ngp, 'WN' : wn, 'NGN' : ngn})
+
     inv_wn = 530e-9
     inv_wp = 800e-9
     inv_inst1 = inv_par('inv1', ['AN', 'A', 'VDD', 'VSS'], {'WN' : inv_wn, 'WP' : inv_wp})
     inv_inst2 = inv_par('inv2', ['BN', 'B', 'VDD', 'VSS'], {'WN' : inv_wn, 'WP' : inv_wp})
-    NOR4N2_D2.addElement([inv_inst1, inv_inst2, nor4])
+    NOR4N2_D2.addElement([inv_inst1, inv_inst2, nor4_pdn1, nor4_pdn2, nor4_pun1, nor4_pun2, nor4_pun3, nor4_pun4])
 
     # Flatten the circuit
     if genFlat:
