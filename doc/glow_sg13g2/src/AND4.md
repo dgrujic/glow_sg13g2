@@ -53,10 +53,10 @@ Y = A & B & C & D
 
 | Cell name <br> | Width <br> [unit sites] | Area <br> [\\(\mu m^2\\)] |
 | :-        | :-:   | :-:   |
-| [AND4_DL](#and4_dl) | TBD | TBD |
-| [AND4_D1](#and4_d1) | TBD | TBD |
-| [AND4_D2](#and4_d2) | TBD | TBD |
-| [AND4_D4](#and4_d4) | TBD | TBD |
+| [AND4_DL](#and4_dl) | 6 | 12.4416 |
+| [AND4_D1](#and4_d1) | 6 | 12.4416 |
+| [AND4_D2](#and4_d2) | 6 | 12.4416 |
+| [AND4_D4](#and4_d4) | 13 | 26.9568 |
 
 
 
@@ -106,7 +106,7 @@ MP4 Y n3 VDD VDD sg13_lv_pmos w=4.9e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/AND4_DL.svg" height=500/>
 </div>
 
 ### AND4_D1
@@ -155,7 +155,7 @@ MP4 Y n3 VDD VDD sg13_lv_pmos w=9.8e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/AND4_D1.svg" height=500/>
 </div>
 
 ### AND4_D2
@@ -204,7 +204,7 @@ MP4 Y n3 VDD VDD sg13_lv_pmos w=1.6e-06 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/AND4_D2.svg" height=500/>
 </div>
 
 ### AND4_D4
@@ -270,7 +270,7 @@ MP8 Y n3 VDD VDD sg13_lv_pmos w=3.2e-06 l=1.3e-07 ng=2
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/AND4_D4.svg" height=500/>
 </div>
 
 ## Pin capacitance
