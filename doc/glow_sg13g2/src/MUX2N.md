@@ -51,8 +51,8 @@ Y = ~((I0 & ~S0) | (I1 & S0))
 
 | Cell name <br> | Width <br> [unit sites] | Area <br> [\\(\mu m^2\\)] |
 | :-        | :-:   | :-:   |
-| [MUX2N_DL](#mux2n_dl) | TBD | TBD |
-| [MUX2N_D1](#mux2n_d1) | TBD | TBD |
+| [MUX2N_DL](#mux2n_dl) | 6 | 12.4416 |
+| [MUX2N_D1](#mux2n_d1) | 6 | 12.4416 |
 
 
 
@@ -62,8 +62,8 @@ Y = ~((I0 & ~S0) | (I1 & S0))
 ```spice
 .subckt MUX2N_DL I0 I1 S0 YN VDD VSS
 Xinv_S0 S0 S0B VDD VSS inv_par WN=1.5e-07 WP=2.3e-07 
-Xinvz_I0 I0 S0B S0 YN VDD VSS invz_par WN=3.2e-07 WP=4.800000000000001e-07 
-Xinvz_I1 I1 S0 S0B YN VDD VSS invz_par WN=3.2e-07 WP=4.800000000000001e-07 
+Xinvz_I0 I0 S0B S0 YN VDD VSS invz_par WN=3.2e-07 WP=4.8e-07 
+Xinvz_I1 I1 S0 S0B YN VDD VSS invz_par WN=3.2e-07 WP=4.8e-07 
 .ends
 ```
 
@@ -103,7 +103,7 @@ MP4 n4 I1 VDD VDD sg13_lv_pmos w=4.8e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/MUX2N_DL.svg" height=500/>
 </div>
 
 ### MUX2N_D1
@@ -111,9 +111,9 @@ MP4 n4 I1 VDD VDD sg13_lv_pmos w=4.8e-07 l=1.3e-07 ng=1
 #### Hierarchical SPICE netlist
 ```spice
 .subckt MUX2N_D1 I0 I1 S0 YN VDD VSS
-Xinv_S0 S0 S0B VDD VSS inv_par WN=2.4e-07 WP=3.5999999999999994e-07 
-Xinvz_I0 I0 S0B S0 YN VDD VSS invz_par WN=6.4e-07 WP=9.600000000000001e-07 
-Xinvz_I1 I1 S0 S0B YN VDD VSS invz_par WN=6.4e-07 WP=9.600000000000001e-07 
+Xinv_S0 S0 S0B VDD VSS inv_par WN=2.4e-07 WP=3.6e-07 
+Xinvz_I0 I0 S0B S0 YN VDD VSS invz_par WN=6.4e-07 WP=9.6e-07 
+Xinvz_I1 I1 S0 S0B YN VDD VSS invz_par WN=6.4e-07 WP=9.6e-07 
 .ends
 ```
 
@@ -153,7 +153,7 @@ MP4 n4 I1 VDD VDD sg13_lv_pmos w=9.6e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/MUX2N_D1.svg" height=500/>
 </div>
 
 ## Pin capacitance
