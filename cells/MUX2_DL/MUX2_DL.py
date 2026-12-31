@@ -49,7 +49,9 @@ def generate(genFlat = True, anonimize = True):
     mux_wp = 3 * mux_wn / 2
     inv_wn = SymTech.technology['invx1WN'] / 2
     inv_wp = SymTech.technology['invx1WP'] / 2
-    inv_inst_S0 = inv_par('inv_S0', ['S0', 'S0B', 'VDD', 'VSS'], {'WN' : mux_wn, 'WP' : mux_wp})
+    inv_minwn = SymTech.technology['invmWN']
+    inv_minwp = SymTech.technology['invmWP']
+    inv_inst_S0 = inv_par('inv_S0', ['S0', 'S0B', 'VDD', 'VSS'], {'WN' : inv_minwn, 'WP' : inv_minwp})
     inv_inst_Y = inv_par('inv_y', ['NY', 'Y', 'VDD', 'VSS'], {'WN' : inv_wn, 'WP' : inv_wp})
 
     invz_inst_I0 = invz_par('invz_I0', ['I0', 'S0B', 'S0', 'NY', 'VDD', 'VSS'], {'WN' : mux_wn, 'WP' : mux_wp})

@@ -51,8 +51,8 @@ Y = (I0 & ~S0) | (I1 & S0)
 
 | Cell name <br> | Width <br> [unit sites] | Area <br> [\\(\mu m^2\\)] |
 | :-        | :-:   | :-:   |
-| [MUX2_DL](#mux2_dl) | TBD | TBD |
-| [MUX2_D1](#mux2_d1) | TBD | TBD |
+| [MUX2_DL](#mux2_dl) | 6 | 12.4416 |
+| [MUX2_D1](#mux2_d1) | 6 | 12.4416 |
 
 
 
@@ -61,7 +61,7 @@ Y = (I0 & ~S0) | (I1 & S0)
 #### Hierarchical SPICE netlist
 ```spice
 .subckt MUX2_DL I0 I1 S0 Y VDD VSS
-Xinv_S0 S0 S0B VDD VSS inv_par WN=2e-07 WP=3e-07 
+Xinv_S0 S0 S0B VDD VSS inv_par WN=1.5e-07 WP=2.3e-07 
 Xinv_y NY Y VDD VSS inv_par WN=3.2e-07 WP=4.9e-07 
 Xinvz_I0 I0 S0B S0 NY VDD VSS invz_par WN=2e-07 WP=3e-07 
 Xinvz_I1 I1 S0 S0B NY VDD VSS invz_par WN=2e-07 WP=3e-07 
@@ -71,8 +71,8 @@ Xinvz_I1 I1 S0 S0B NY VDD VSS invz_par WN=2e-07 WP=3e-07
 #### Flat SPICE netlist
 ```spice
 .subckt MUX2_DL I0 I1 S0 Y VDD VSS
-XMN0 n0 S0 VSS VSS sg13_lv_nmos w=2e-07 l=1.3e-07 ad=6.2e-14 as=6.2e-14 pd=1.02e-06 ps=1.02e-06 ng=1 
-XMP0 n0 S0 VDD VDD sg13_lv_pmos w=3e-07 l=1.3e-07 ad=9.3e-14 as=9.3e-14 pd=1.22e-06 ps=1.22e-06 ng=1 
+XMN0 n0 S0 VSS VSS sg13_lv_nmos w=1.5e-07 l=1.3e-07 ad=4.65e-14 as=4.65e-14 pd=9.2e-07 ps=9.2e-07 ng=1 
+XMP0 n0 S0 VDD VDD sg13_lv_pmos w=2.3e-07 l=1.3e-07 ad=7.13e-14 as=7.13e-14 pd=1.08e-06 ps=1.08e-06 ng=1 
 XMN1 Y n1 VSS VSS sg13_lv_nmos w=3.2e-07 l=1.3e-07 ad=9.92e-14 as=9.92e-14 pd=1.26e-06 ps=1.26e-06 ng=1 
 XMP1 Y n1 VDD VDD sg13_lv_pmos w=4.9e-07 l=1.3e-07 ad=1.519e-13 as=1.519e-13 pd=1.6e-06 ps=1.6e-06 ng=1 
 XMN2 n1 n0 n2 VSS sg13_lv_nmos w=2e-07 l=1.3e-07 ad=6.2e-14 as=6.2e-14 pd=1.02e-06 ps=1.02e-06 ng=1 
@@ -90,8 +90,8 @@ XMP5 n5 I1 VDD VDD sg13_lv_pmos w=3e-07 l=1.3e-07 ad=9.3e-14 as=9.3e-14 pd=1.22e
 ```cdl
 .SUBCKT MUX2_DL I0 I1 S0 Y VDD VSS
 *.PININFO I0:I I1:I S0:I Y:O VDD:B VSS:B 
-MN0 n0 S0 VSS VSS sg13_lv_nmos w=2e-07 l=1.3e-07 ng=1 
-MP0 n0 S0 VDD VDD sg13_lv_pmos w=3e-07 l=1.3e-07 ng=1 
+MN0 n0 S0 VSS VSS sg13_lv_nmos w=1.5e-07 l=1.3e-07 ng=1 
+MP0 n0 S0 VDD VDD sg13_lv_pmos w=2.3e-07 l=1.3e-07 ng=1 
 MN1 Y n1 VSS VSS sg13_lv_nmos w=3.2e-07 l=1.3e-07 ng=1 
 MP1 Y n1 VDD VDD sg13_lv_pmos w=4.9e-07 l=1.3e-07 ng=1 
 MN2 n1 n0 n2 VSS sg13_lv_nmos w=2e-07 l=1.3e-07 ng=1 
@@ -108,7 +108,7 @@ MP5 n5 I1 VDD VDD sg13_lv_pmos w=3e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/MUX2_DL.svg" height=500/>
 </div>
 
 ### MUX2_D1
@@ -163,7 +163,7 @@ MP5 n5 I1 VDD VDD sg13_lv_pmos w=6e-07 l=1.3e-07 ng=1
 #### Layout
 
 <div align="center">
-<img src="figs/empty_cell_layout.svg" height=500/>
+<img src="figs/MUX2_D1.svg" height=500/>
 </div>
 
 ## Pin capacitance
